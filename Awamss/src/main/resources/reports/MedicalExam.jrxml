@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.14.0.final using JasperReports Library version 6.14.0-2ab0d8625be255bf609c78e1181801213e51db8f  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="MedicalExam" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="ab9eae1d-4c16-4039-afba-58d833a050a6">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="awamss_test.xml"/>
+	<parameter name="SiezeId" class="java.lang.Integer"/>
+	<parameter name="CUR" class="java.sql.ResultSet">
+		<parameterDescription><![CDATA[Get CUR 1]]></parameterDescription>
+	</parameter>
+	<queryString language="plsql">
+		<![CDATA[{call PROC_MEDICAL_EXAM_RPT($P{SiezeId},$P{CUR})}]]>
+	</queryString>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="57" splitType="Stretch">
+			<staticText>
+				<reportElement x="241" y="1" width="79" height="15" uuid="6fb4645d-3af1-49e3-9d87-4ba7296a6eab"/>
+				<textElement>
+					<font fontName="Arial" isBold="false" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[CONFIDENTIAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="1" width="66" height="15" uuid="a47bd4d0-1eac-4307-9f8e-1add51bbf6ee"/>
+				<textElement>
+					<font fontName="Arial" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Blood Group]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="66" y="1" width="44" height="15" uuid="dde6bc7b-06fb-4ea1-9a93-4189779e8b5b"/>
+				<textElement>
+					<font fontName="Arial" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Text Field"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="430" y="1" width="125" height="16" uuid="cafd9e70-775e-46f6-918b-7daea76c66a8">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" isBold="true"/>
+				</textElement>
+				<text><![CDATA[AFMSF-3B (Version 2002)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="180" y="15" width="199" height="16" uuid="23972a60-32db-4449-bb1b-68394e20096a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Annual Medical Exam(AFMSF-3B)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="238" y="30" width="95" height="13" uuid="b4d6bb3c-380d-430f-8e41-2d3af2503364"/>
+				<textElement>
+					<font fontName="Arial" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PERSONAL DATA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="44" width="170" height="12" uuid="e7b3de1f-bc94-473a-8ed0-78967af88df1">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" isBold="true"/>
+				</textElement>
+				<text><![CDATA[MEDICAL EXAMINATION HELD AT]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="169" y="44" width="80" height="12" uuid="bf38fc3f-1a66-4dfc-aedb-9d5291a09a66">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA["Text Field"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="429" y="44" width="53" height="12" uuid="fe394db1-597c-469d-a0ff-3ccd64971c65">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Autjority:-]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="481" y="44" width="74" height="12" uuid="6f50cbde-4bbb-4e8b-934c-3bd06436d082">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA["Text Field"]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<detail>
+		<band height="186" splitType="Stretch"/>
+	</detail>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

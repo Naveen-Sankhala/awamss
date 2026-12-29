@@ -1,0 +1,435 @@
+create or replace TRIGGER "SIEZE_DATA" 
+BEFORE UPDATE ON APPOINTMENT_REGISTER
+FOR EACH ROW
+DECLARE
+L_PAST_MED_HIST VARCHAR2(30):=NULL;
+L_PATIENT_SERVICENO VARCHAR2(30);
+L_RANK_ID  VARCHAR2(30);
+L_PATIENT_NAME VARCHAR2(60);
+L_UNIT_ID VARCHAR2(30);
+L_SERVICE_ID VARCHAR2(30);
+L_BT_ID VARCHAR2(30);
+L_PATIENT_DOB DATE;
+L_AGE NUMBER(10);
+L_PATIENT_GENDER VARCHAR2(10);
+L_TYPE_OF_COMM VARCHAR2(30);
+L_PATIENT_DOC DATE;
+L_TOTAL_SERVICE NUMBER(10);
+L_present_medical_categ NUMBER(5);
+L_PERUSING_DATE DATE;
+L_HOSPITAL_ID NUMBER(5);
+L_total_no_of_teeth NUMBER(5);
+L_total_no_of_defective_teeth NUMBER(5);
+L_total_no_of_dental_points NUMBER(5);
+L_total_missing NUMBER(5);
+L_total_unsaveable NUMBER(5);
+L_condition_of_gums VARCHAR2(70);
+L_remarks VARCHAR2(70);
+L_last_chg_date DATE;
+L_dental_officerid NUMBER(10);
+L_medical_officerid NUMBER(10);
+L_Blood_GroupId NUMBER(10);
+L_relationId NUMBER(10);
+L_UR_1 VARCHAR2(10);L_UR_2 VARCHAR2(10);L_UR_3 VARCHAR2(10);L_UR_4 VARCHAR2(10);L_UR_5  VARCHAR2(10);L_UR_6 VARCHAR2(10);
+L_UR_7 VARCHAR2(10); L_UR_8 VARCHAR2(10);L_UL_1 VARCHAR2(10);L_UL_2 VARCHAR2(10);L_UL_3 VARCHAR2(10);L_UL_4 VARCHAR2(10);
+L_UL_5 VARCHAR2(10);L_UL_6 VARCHAR2(10);L_UL_7 VARCHAR2(10); L_UL_8 VARCHAR2(10);L_LL_1 VARCHAR2(10);L_LL_2 VARCHAR2(10);
+L_LL_3 VARCHAR2(10);L_LL_4 VARCHAR2(10);L_LL_5 VARCHAR2(10);L_LL_6 VARCHAR2(10);L_LL_7 VARCHAR2(10);L_LL_8 VARCHAR2(10); 
+L_LR_1 VARCHAR2(10);L_LR_2 VARCHAR2(10); L_LR_3 VARCHAR2(10);L_LR_4 VARCHAR2(10);L_LR_5 VARCHAR2(10);L_LR_6 VARCHAR2(10);
+L_LR_7 VARCHAR2(10);L_LR_8 VARCHAR2(10);LL_UR_1 VARCHAR2(10);LL_UR_2 VARCHAR2(10);LL_UR_3 VARCHAR2(10);LL_UR_4 VARCHAR2(10);
+LL_UR_5 VARCHAR2(10); LL_UR_6 VARCHAR2(10);LL_UR_7 VARCHAR2(10);LL_UR_8 VARCHAR2(10);LL_UL_1 VARCHAR2(10); LL_UL_2 VARCHAR2(10);
+LL_UL_3 VARCHAR2(10); LL_UL_4 VARCHAR2(10); LL_UL_5 VARCHAR2(10);LL_UL_6 VARCHAR2(10);LL_UL_7 VARCHAR2(10); LL_UL_8 VARCHAR2(10);
+LL_LL_1 VARCHAR2(10); LL_LL_2 VARCHAR2(10); LL_LL_3 VARCHAR2(10); LL_LL_4 VARCHAR2(10); LL_LL_5 VARCHAR2(10); LL_LL_6 VARCHAR2(10);
+LL_LL_7 VARCHAR2(10); LL_LL_8 VARCHAR2(10);LL_LR_1 VARCHAR2(10); LL_LR_2 VARCHAR2(10); LL_LR_3 VARCHAR2(10); LL_LR_4 VARCHAR2(10);
+LL_LR_5 VARCHAR2(10); LL_LR_6 VARCHAR2(10); LL_LR_7 VARCHAR2(10); LL_LR_8 VARCHAR2(10);
+
+L_phycap_height NUMBER(5,2);L_phycap_weight NUMBER(5,2);L_phycap_ideal NUMBER(5,2);L_phycap1 VARCHAR2(25);L_phycap_bmi NUMBER(5,2);
+L_phycap_waist NUMBER(5,2);L_phycap_hip NUMBER(5,2);L_phycap_whr NUMBER(5,2); L_phycap2 NUMBER(5,2); L_phycap_range NUMBER(5,2);
+L_phycap3 VARCHAR2(6);L_cardio_pulse NUMBER(5);L_cardio_bp VARCHAR2(7); L_cardio VARCHAR2(50);L_cardio_heart_size VARCHAR2(50);
+L_cardio_sounds VARCHAR2(50);L_cardio_rhythm VARCHAR2(50);L_respiratory_system VARCHAR2(50);L_gastro_liver VARCHAR2(50);
+L_gastro_spleen VARCHAR2(50);L_central_higher VARCHAR2(50);L_central_speech VARCHAR2(50);L_central_reflexes VARCHAR2(50);
+L_central_tremors VARCHAR2(50);L_central_self VARCHAR2(50);L_locomotor_system VARCHAR2(50);L_spine VARCHAR2(50);L_hernia VARCHAR2(50);
+L_hydrocele VARCHAR2(50);L_hemorrhoids VARCHAR2(50);L_breast VARCHAR2(50);L_gynecology1 VARCHAR2(50);
+L_gynecology_lmp DATE;L_gynec_pregnancy NUMBER(2,0);L_gynecology2 NUMBER(2,0);L_gynecology_no NUMBER(2,0);
+TGHH DATE ;L_gynecology3 VARCHAR2(50);L_gynecology4 VARCHAR2(50);L_gynecology5 VARCHAR2(200);
+L_DIST_VSN_WTO_GLS_R VARCHAR2(20);L_VSN_WTO_GLS_L VARCHAR2(20);L_VI_DI_VSN_WT_GLS_R VARCHAR2(20);L_V_DT_VSN_WTH_GLS_L VARCHAR2(20);
+L_V_NER_VSN_WTO_GLS_R VARCHAR2(20);L_V_NAR_VSN_WTO_GLS_L VARCHAR2(20);L_V_NAR_VSN_WITH_GLS_R VARCHAR2(20);L_VSN_WITH_GLS_L VARCHAR2(20)
+;L_V_CLR_VSN_CP VARCHAR2(20);L_HEARING_FWR NUMBER(5,0);L_HEARING_FWL NUMBER(5,0);L_HRING_FW_BOTH NUMBER(5,0);
+L_HRING_RCV NUMBER(5,0);L_HRING_LCV NUMBER(5,0);L_HRING_CV_BOTH NUMBER(5,0);L_HRING_TYMP_MEM_LEFT VARCHAR2(20);L_HRING_TYMP_MEMB_RIGHT VARCHAR2(20);
+L_HRING_MOBIL_R VARCHAR2(20);L_HRING_MOBILI_L VARCHAR2(20);L_HRING_N_T_SINUSES VARCHAR2(20);L_HRING_ADMTRY_RCRD VARCHAR2(20);
+L_ID NUMBER(10);L_ADDRESS VARCHAR2(100);L_CORONARY VARCHAR2(60);L_ALLERGIES VARCHAR2(60);L_OBSERVATION VARCHAR2(60);L_NAME VARCHAR2(80);
+
+----------------------------------------------------MEDICAL BOARD VARIABLE DECLARATION---------------------------------------
+L_MB_SERV_NO VARCHAR2(30);L_MB_RNKID VARCHAR2(30);L_MB_PTENT_NAME VARCHAR2(100);L_MB_UNITID VARCHAR2(40);L_MB_SERVE_ID VARCHAR2(20);
+L_MB_BT_ID VARCHAR2(40);L_MB_PTENT_DOB DATE; L_MB_GENDR VARCHAR2(10);L_MB_P_ADD VARCHAR2(100);L_MB_PTENT_DOC DATE;
+L_PAST_MED_HIS VARCHAR2(200);L2_ID NUMBER(10);L_NEXTDATE_BOARD DATE ;L_NEXTPLACE VARCHAR(120);L_HOSPTL_NAME VARCHAR2(100);
+L_MOMB1_ID NUMBER(5);L_MOMB1_DATE DATE;L_MOMB2_ID NUMBER(5);L_MOMB2_DATE DATE;L_POMB_ID NUMBER(5);L_POMB_DATE DATE;
+L_COMM_APR_ID NUMBER(5);L_COMM_APR_DATE DATE;L_AFRO_APPR_ID NUMBER(5);L_AFRO_APPR_DATE DATE;L_AHQ_APPR_ID NUMBER(5);L_AHQ_APPR_DATE DATE;
+L_AGEMB NUMBER(5);L_WEIGHT NUMBER(5,2);L_HEIGHT NUMBER(5,2);
+L_MMB1_RNAME VARCHAR2(80);
+L_MMB2_RNAME VARCHAR2(80);
+L_PRSDNT_RNAME VARCHAR2(80);
+L_CMND_RNAME VARCHAR2(80);
+L_AFRO_RNAME VARCHAR2(80);
+L_HQ_RNAME VARCHAR2(80);
+L_MB1_NAME1 VARCHAR2(80);
+L_MB2_NAME2 VARCHAR2(80);
+L_PSDNT_NAME VARCHAR2(80);
+L_COMND_NAME VARCHAR2(80);
+L_AFRO1_NAME VARCHAR2(80);
+L_HQ1_NAME VARCHAR2(80);
+L_CMND_HOS VARCHAR2(100);
+L_AFRO_HQ_NAME VARCHAR2(100);
+L_FINAL_CATEGORY VARCHAR2(40);
+-----------------------------------------------------------------------------------------------------------------------------
+BEGIN
+IF :NEW.APPOINTMENT_TYPE='ME' AND :NEW.STATUS_ID=20 THEN
+ BEGIN
+     SELECT HOSPITAL_ADDRESS INTO L_ADDRESS FROM MAS_HOSPITAL WHERE HOSPITAL_ID=:NEW.HOSPITAL_ID;
+
+     SELECT PATIENT_SERVICENO,RANK_ID,PATIENT_NAME,UNIT_ID,SERVICE_ID,BT_ID,PATIENT_DOB,
+            (EXTRACT (YEAR FROM TO_DATE(SYSDATE)) -EXTRACT (YEAR FROM TO_DATE(PATIENT_DOB)))AGE,
+            (case when PATIENT_GENDER='F' then 'Female' when PATIENT_GENDER='M' then 'Male' end),TYPE_OF_COMM,PATIENT_DOC,BLOOD_GROUP_ID,RELATION_ID,
+            (EXTRACT (YEAR FROM TO_DATE(SYSDATE)) -EXTRACT (YEAR FROM TO_DATE(PATIENT_DOC)))TOTAL_SERVICE
+            INTO L_PATIENT_SERVICENO,L_RANK_ID,L_PATIENT_NAME,L_UNIT_ID,L_SERVICE_ID,L_BT_ID,L_PATIENT_DOB,L_AGE,L_PATIENT_GENDER,L_TYPE_OF_COMM,
+            L_PATIENT_DOC,L_Blood_GroupId,L_relationId,L_TOTAL_SERVICE 
+            FROM PATIENT  WHERE PATIENT_ID=:NEW.PATIENT_ID;  
+
+     INSERT INTO SIEZE_APPOINTMENT_REG_DUMMY(PATIENT_ID,HOSPITAL_ID,CATEGORY_ID,APPOINTMENT_TYPE,PERUSING_DATE,STATUS_ID,APPOINTMENT_ID) 
+     VALUES(:NEW.PATIENT_ID,:NEW.HOSPITAL_ID,:NEW.CATEGORY_ID,:NEW.APPOINTMENT_TYPE,:NEW.PERUSING_DATE,:NEW.STATUS_ID,:NEW.APPOINTMENT_ID);
+
+     SELECT MAX(PERUSING_DATE),MAX(HOSPITAL_ID) INTO L_PERUSING_DATE,L_HOSPITAL_ID
+     FROM SIEZE_APPOINTMENT_REG_DUMMY WHERE PATIENT_ID=:NEW.PATIENT_ID AND APPOINTMENT_TYPE='ME' AND STATUS_ID=20;
+
+     Select MAX(CATEGORY_ID) INTO L_present_medical_categ 
+     FROM SIEZE_APPOINTMENT_REG_DUMMY WHERE PATIENT_ID=:NEW.PATIENT_ID AND STATUS_ID in(20,33) AND APPOINTMENT_TYPE='ME';
+
+     FOR REC IN (SELECT B.ICD_NAME AS Past_Hist FROM PATIENT_DISABILITIES A
+                INNER JOIN MAS_ICD B ON A.ICD_ID=B.ICD_ID
+                WHERE A.APPOINTMENT_ID=(Select max(APPOINTMENT_ID) from SIEZE_APPOINTMENT_REG_DUMMY WHERE PATIENT_ID=:NEW.PATIENT_ID AND STATUS_ID in(20,33) AND APPOINTMENT_TYPE='ME')) LOOP
+                BEGIN
+                  IF L_PAST_MED_HIST IS NULL THEN
+                     L_PAST_MED_HIST:=REC.Past_Hist;
+                  ELSE
+                     L_PAST_MED_HIST:=L_PAST_MED_HIST||', '||REC.Past_Hist;
+                  END IF;   
+                END;        
+    END LOOP; 
+
+    select MO_ID into L_medical_officerid from APPREG_TRAIL where APPOINTMENT_ID=:NEW.APPOINTMENT_ID;
+
+     SELECT total_no_of_teeth,total_no_of_defective_teeth,total_no_of_dental_points,total_missing,total_unsaveable,condition_of_gums,
+     remarks,last_chg_date,medical_officerid 
+     INTO L_total_no_of_teeth,L_total_no_of_defective_teeth,L_total_no_of_dental_points,L_total_missing,L_total_unsaveable,L_condition_of_gums,
+     L_remarks,L_last_chg_date,L_dental_officerid FROM DENTAL_DETAILS WHERE APPOINTMENT_ID=:NEW.APPOINTMENT_ID;    
+
+     SELECT A.UR_1,A.UR_2,A.UR_3,A.UR_4,A.UR_5,A.UR_6,
+            A.UR_7,A.UR_8,A.UL_1,A.UL_2,A.UL_3,A.UL_4,A.UL_5,A.UL_6,A.UL_7,A.UL_8,A.LL_1,A.LL_2,A.LL_3,A.LL_4,A.LL_5,A.LL_6,
+            A.LL_7,A.LL_8,A.LR_1,A.LR_2,A.LR_3,A.LR_4,A.LR_5,A.LR_6,A.LR_7,A.LR_8
+            INTO
+            L_UR_1,L_UR_2,L_UR_3,L_UR_4,L_UR_5,L_UR_6,
+            L_UR_7,L_UR_8,L_UL_1,L_UL_2,L_UL_3,L_UL_4,L_UL_5,L_UL_6,L_UL_7,L_UL_8,L_LL_1,L_LL_2,L_LL_3,L_LL_4,L_LL_5,L_LL_6,
+            L_LL_7,L_LL_8,L_LR_1,L_LR_2,L_LR_3,L_LR_4,L_LR_5,L_LR_6,L_LR_7,L_LR_8
+            FROM DENTAL_MISSING_TEETH_DTL A,DENTAL_DETAILS B WHERE A.DENTAL_ID=B.DENTAL_ID AND B.APPOINTMENT_ID=:NEW.APPOINTMENT_ID;
+
+     SELECT A.UR_1,A.UR_2,A.UR_3,A.UR_4,A.UR_5,A.UR_6,
+            A.UR_7,A.UR_8,A.UL_1,A.UL_2,A.UL_3,A.UL_4,A.UL_5,A.UL_6,A.UL_7,A.UL_8,
+            A.LL_1,A.LL_2,A.LL_3,A.LL_4,A.LL_5,A.LL_6,A.LL_7,A.LL_8,
+            A.LR_1,A.LR_2,A.LR_3,A.LR_4,A.LR_5,A.LR_6,A.LR_7,A.LR_8
+            INTO
+            LL_UR_1,LL_UR_2,LL_UR_3,LL_UR_4,LL_UR_5,LL_UR_6,
+            LL_UR_7,LL_UR_8,LL_UL_1,LL_UL_2,LL_UL_3,LL_UL_4,LL_UL_5,LL_UL_6,LL_UL_7,LL_UL_8,
+            LL_LL_1,LL_LL_2,LL_LL_3,LL_LL_4,LL_LL_5,LL_LL_6,LL_LL_7,LL_LL_8,
+            LL_LR_1,LL_LR_2,LL_LR_3,LL_LR_4,LL_LR_5,LL_LR_6,LL_LR_7,LL_LR_8
+            FROM DENTAL_UNSAVEABLE_TEETH_DTL A,DENTAL_DETAILS B
+            WHERE A.DENTAL_ID=B.DENTAL_ID AND B.APPOINTMENT_ID=:NEW.APPOINTMENT_ID;    
+
+    SELECT phycap_height,phycap_weight,phycap_ideal_weight,phycap_over_weight,phycap_bmi,phycap_waist,phycap_hip,
+             phycap_whr,phycap_chest_full_expiration,phycap_range_of_expansion,phycap_sportsman,cardio_pulse,cardio_bp,cardio_peripheral_pulsation,cardio_heart_size,
+             cardio_sounds,cardio_rhythm,respiratory_system,gastro_liver,gastro_spleen,central_higher_mental_function,central_speech,central_reflexes,central_tremors,
+             central_self_balancing,locomotor_system,spine,hernia,hydrocele,hemorrhoids,breast,gynecology_menstrual_history,gynecology_lmp,gynecology_no_of_pregnancy,
+             gynecology_no_of_abortions,gynecology_no_of_children,gynecology_last_confinement_on,gynecology_vaginal_discharge,gynecology_prolapse,gynecology_usg_abdomen
+             INTO
+             L_phycap_height,L_phycap_weight,L_phycap_ideal,L_phycap1,
+             L_phycap_bmi,L_phycap_waist,L_phycap_hip,
+             L_phycap_whr,L_phycap2,
+             L_phycap_range,L_phycap3,
+             L_cardio_pulse,L_cardio_bp,L_cardio,L_cardio_heart_size,
+             L_cardio_sounds,L_cardio_rhythm,L_respiratory_system,L_gastro_liver,L_gastro_spleen,L_central_higher,L_central_speech,L_central_reflexes,L_central_tremors,
+             L_central_self,L_locomotor_system,L_spine,L_hernia,L_hydrocele,L_hemorrhoids,L_breast,L_gynecology1,L_gynecology_lmp,L_gynec_pregnancy,
+             L_gynecology2,L_gynecology_no,TGHH,L_gynecology3,L_gynecology4,L_gynecology5
+             FROM SYS_EXAM WHERE APPOINTMENT_ID=:NEW.APPOINTMENT_ID; 
+
+    SELECT VISION_DIST_VSN_WITHOUT_GLS_R,VISION_DIST_VSN_WITHOUT_GLS_L,VISION_DIST_VSN_WITH_GLS_R,VISION_DIST_VSN_WITH_GLS_L,VISION_NEAR_VSN_WITHOUT_GLS_R,
+               VISION_NEAR_VSN_WITHOUT_GLS_L,VISION_NEAR_VSN_WITH_GLS_R,VISION_NEAR_VSN_WITH_GLS_L,VISION_COLOUR_PERCAPTION,
+               HEARING_FWR,HEARING_FWL,HEARING_FW_BOTH,HEARING_RCV,HEARING_LCV,HEARING_CV_BOTH,HEARING_TYMP_MEMBRANE_LEFT,HEARING_TYMP_MEMBRANE_RIGHT,
+               HEARING_MOBILITY_R,HEARING_MOBILITY_L,HEARING_NOSE_THROAT_SINUSES,HEARING_AUDIOMETRY_RECORD
+               INTO 
+               L_DIST_VSN_WTO_GLS_R,L_VSN_WTO_GLS_L,L_VI_DI_VSN_WT_GLS_R,L_V_DT_VSN_WTH_GLS_L,L_V_NER_VSN_WTO_GLS_R,
+               L_V_NAR_VSN_WTO_GLS_L,L_V_NAR_VSN_WITH_GLS_R,L_VSN_WITH_GLS_L,L_V_CLR_VSN_CP,
+               L_HEARING_FWR,L_HEARING_FWL,L_HRING_FW_BOTH,L_HRING_RCV,L_HRING_LCV,L_HRING_CV_BOTH,L_HRING_TYMP_MEM_LEFT,L_HRING_TYMP_MEMB_RIGHT,
+               L_HRING_MOBIL_R,L_HRING_MOBILI_L,L_HRING_N_T_SINUSES,L_HRING_ADMTRY_RCRD
+               FROM EYEENT WHERE APPOINTMENT_ID=:NEW.APPOINTMENT_ID;
+
+    SELECT A.CORONARY_RISK_FACTORS,A.ALLERGIES,A.OBSERVATION
+               INTO L_CORONARY,L_ALLERGIES,L_OBSERVATION
+               FROM LIFESTYLEFACTORS A WHERE A.APPOINTMENT_ID =:NEW.APPOINTMENT_ID;      
+
+     EXCEPTION WHEN OTHERS THEN
+     DBMS_OUTPUT.PUT_LINE('HI'||' '||SQLERRM||' '||SQLCODE);
+ END; 
+
+               FOR REC IN (SELECT C.FAMILY_HISTORY_NAME AS FAMI_NAME FROM LIFESTYLEFACTORS A
+                            INNER JOIN FAMILY_HISTORY B ON A.LIFESTYLEFACTORS_ID=B.LIFESTYLEFACTORS_ID
+                            INNER JOIN MAS_FAMILY_HISTORY C ON B.FAMILYHISTORY_ID=C.ID
+                            WHERE A.APPOINTMENT_ID=:NEW.APPOINTMENT_ID) LOOP
+                            BEGIN
+                              IF L_NAME IS NULL THEN
+                                 L_NAME:=REC.FAMI_NAME;
+                              ELSE
+                                 L_NAME:=L_NAME||', '||REC.FAMI_NAME;
+                              END IF;   
+                            END;        
+               END LOOP; 
+
+INSERT INTO sieze_3bdata (SIEZE_ID,APPOINTMENT_ID,service_no,rank,name,unitorship,service,branch_trade,dob,age,sex,type_of_commission,date_of,total_service,past_medical_his,present_medical_categ,
+                         last_ame_carried_out,ame_date,total_no_of_teeth,total_no_of_defective_teeth,total_no_of_dental_points,total_missing,total_unsaveable,condition_of_gums,
+                         remarks,last_chg_date,medical_officerid,ur_1_mis,ur_2_mis,ur_3_mis,ur_4_mis,ur_5_mis,ur_6_mis,ur_7_mis,ur_8_mis,ul_1_mis,ul_2_mis,ul_3_mis,
+                         ul_4_mis,ul_5_mis,ul_6_mis,ul_7_mis,ul_8_mis,ll_1_mis,ll_2_mis,ll_3_mis,ll_4_mis,ll_5_mis,ll_6_mis,ll_7_mis,ll_8_mis,lr_1_mis,lr_2_mis,lr_3_mis,lr_4_mis,
+                         lr_5_mis,lr_6_mis,lr_7_mis,lr_8_mis,ur_1_unsv,ur_2_unsv,ur_3_unsv,ur_4_unsv,ur_5_unsv,ur_6_unsv,ur_7_unsv,ur_8_unsv,ul_1_unsv,ul_2_unsv,ul_3_unsv,ul_4_unsv,
+                         ul_5_unsv,ul_6_unsv,ul_7_unsv,ul_8_unsv,ll_1_unsv,ll_2_unsv,ll_3_unsv,ll_4_unsv,ll_5_unsv,ll_6_unsv,ll_7_unsv,ll_8_unsv,lr_1_unsv,lr_2_unsv,lr_3_unsv,
+                         lr_4_unsv,lr_5_unsv,lr_6_unsv,lr_7_unsv,lr_8_unsv,phycap_height,phycap_weight,phycap_ideal_weight,phycap_over_weight,phycap_bmi,phycap_waist,phycap_hip,
+                         phycap_whr,phycap_chest_full_expiration,phycap_range_of_expansion,phycap_sportsman,cardio_pulse,cardio_bp,cardio_peripheral_pulsation,cardio_heart_size,
+                         cardio_sounds,cardio_rhythm,respiratory_system,gastro_liver,gastro_spleen,central_higher_mental_function,central_speech,central_reflexes,central_tremors,
+                         central_self_balancing,locomotor_system,spine,hernia,hydrocele,hemorrhoids,breast,gynecology_menstrual_history,gynecology_lmp,gynecology_no_of_pregnancy,
+                         gynecology_no_of_abortions,gynecology_no_of_children,gynecology_last_confinement_on,gynecology_vaginal_discharge,gynecology_prolapse,gynecology_usg_abdomen,
+                         VISION_DIST_VSN_WITHOUT_GLS_R,VISION_DIST_VSN_WITHOUT_GLS_L,VISION_DIST_VSN_WITH_GLS_R,VISION_DIST_VSN_WITH_GLS_L,VISION_NEAR_VSN_WITHOUT_GLS_R,
+                         VISION_NEAR_VSN_WITHOUT_GLS_L,VISION_NEAR_VSN_WITH_GLS_R,VISION_NEAR_VSN_WITH_GLS_L,VISION_COLOUR_PERCAPTION,
+                         HEARING_FWR,HEARING_FWL,HEARING_FW_BOTH,HEARING_RCV,HEARING_LCV,HEARING_CV_BOTH,HEARING_TYMP_MEMBRANE_LEFT,HEARING_TYMP_MEMBRANE_RIGHT,HEARING_MOBILITY_R,
+                         HEARING_MOBILITY_L,HEARING_NOSE_THROAT_SINUSES,HEARING_AUDIOMETRY_RECORD,FINAL_CATEGORY,EXAM_HOSPITAL_ID_NAME,CORONARY_RISK_FACTORS,MALIGNANCY,ALLERGIES,OBSERVATION,
+                         BLOOD_GROUP_ID,RELATION_ID,SIGN_OF_IND_DATE,dental_officerid)
+
+                  VALUES (SEQ_SIEZE_3BDATA.NEXTVAL,:NEW.APPOINTMENT_ID,L_PATIENT_SERVICENO,L_RANK_ID,L_PATIENT_NAME,L_UNIT_ID,L_SERVICE_ID,L_BT_ID,L_PATIENT_DOB,L_AGE,L_PATIENT_GENDER,L_TYPE_OF_COMM,L_PATIENT_DOC,L_TOTAL_SERVICE,L_PAST_MED_HIST,L_present_medical_categ,
+                          L_HOSPITAL_ID,L_PERUSING_DATE,L_total_no_of_teeth,L_total_no_of_defective_teeth,L_total_no_of_dental_points,L_total_missing,L_total_unsaveable,L_condition_of_gums,
+                          L_remarks,L_last_chg_date,L_medical_officerid, L_UR_1,L_UR_2,L_UR_3,L_UR_4,L_UR_5,L_UR_6,
+                          L_UR_7,L_UR_8,L_UL_1,L_UL_2,L_UL_3,L_UL_4,L_UL_5,L_UL_6,L_UL_7,L_UL_8,L_LL_1,L_LL_2,L_LL_3,L_LL_4,L_LL_5,L_LL_6,
+                          L_LL_7,L_LL_8,L_LR_1,L_LR_2,L_LR_3,L_LR_4,L_LR_5,L_LR_6,L_LR_7,L_LR_8,LL_UR_1,LL_UR_2,LL_UR_3,LL_UR_4,LL_UR_5,LL_UR_6,
+                          LL_UR_7,LL_UR_8,LL_UL_1,LL_UL_2,LL_UL_3,LL_UL_4,LL_UL_5,LL_UL_6,LL_UL_7,LL_UL_8,
+                          LL_LL_1,LL_LL_2,LL_LL_3,LL_LL_4,LL_LL_5,LL_LL_6,LL_LL_7,LL_LL_8,
+                          LL_LR_1,LL_LR_2,LL_LR_3,LL_LR_4,LL_LR_5,LL_LR_6,LL_LR_7,LL_LR_8, L_phycap_height,L_phycap_weight,L_phycap_ideal,L_phycap1,
+                          L_phycap_bmi,L_phycap_waist,L_phycap_hip,L_phycap_whr,L_phycap2,L_phycap_range,L_phycap3,
+                          L_cardio_pulse,L_cardio_bp,L_cardio,L_cardio_heart_size,
+                          L_cardio_sounds,L_cardio_rhythm,L_respiratory_system,L_gastro_liver,L_gastro_spleen,L_central_higher,L_central_speech,L_central_reflexes,L_central_tremors,
+                          L_central_self,L_locomotor_system,L_spine,L_hernia,L_hydrocele,L_hemorrhoids,L_breast,L_gynecology1,L_gynecology_lmp,L_gynec_pregnancy,
+                          L_gynecology2,L_gynecology_no,TGHH,L_gynecology3,L_gynecology4,L_gynecology5,
+                          L_DIST_VSN_WTO_GLS_R,L_VSN_WTO_GLS_L,L_VI_DI_VSN_WT_GLS_R,L_V_DT_VSN_WTH_GLS_L,L_V_NER_VSN_WTO_GLS_R,
+                          L_V_NAR_VSN_WTO_GLS_L,L_V_NAR_VSN_WITH_GLS_R,L_VSN_WITH_GLS_L,L_V_CLR_VSN_CP,
+                          L_HEARING_FWR,L_HEARING_FWL,L_HRING_FW_BOTH,L_HRING_RCV,L_HRING_LCV,L_HRING_CV_BOTH,L_HRING_TYMP_MEM_LEFT,L_HRING_TYMP_MEMB_RIGHT,
+                          L_HRING_MOBIL_R,L_HRING_MOBILI_L,L_HRING_N_T_SINUSES,L_HRING_ADMTRY_RCRD,:NEW.CATEGORY_ID,L_ADDRESS,L_CORONARY,L_NAME,L_ALLERGIES,L_OBSERVATION,
+                          L_Blood_GroupId,L_relationId,:NEW.APPROVED_DATE,L_dental_officerid);
+
+          L_ID:=SEQ_SIEZE_3BDATA.CURRVAL;
+
+          INSERT INTO SIEZE_IMMUNIZATION_STATUS(SIEZE_IMMUNIZATION_STATUS_ID,SIEZE_ID,IMMUNIZATION_ID,IMMUNIZATION_DATE,DOSE,ROUTE,BATCH_NO,DOM,DOE) 
+          SELECT SEQ_SIEZE_IMMUNIZATION_STATUS.NEXTVAL,L_ID,IMMUNIZATION_ID,IMMUNIZATION_DATE,DOSE,ROUTE,BATCH_NO,DOM,DOE
+          FROM PATIENT_IMMUNIZATION_DETAILS WHERE PATIENT_ID=:NEW.PATIENT_ID;
+
+          INSERT INTO SIEZE_INVESTIGATION_DETAILS(SIEZE_INVESTIGATION_ID,SIEZE_ID,DETAIL_ID,HEADER_ID,INVESTIGATION_ID,SUB_INVESTIGATION_ID,RESULT,STATUS_ID,LAST_CHG_DATE)
+          SELECT SEQ_SIEZE_INV_DETAILS.NEXTVAL,L_ID,A.DETAIL_ID,A.HEADER_ID,A.INVESTIGATION_ID,A.SUB_INVESTIGATION_ID,A.RESULT,A.STATUS_ID,A.LAST_CHG_DATE
+          FROM INVESTIGATION_DETAILS A,INVESTIGATION_HEADER B WHERE A.HEADER_ID=B.HEADER_ID AND B.APPOINTMENT_ID=:NEW.APPOINTMENT_ID;
+
+ELSIF
+    :NEW.APPOINTMENT_TYPE='MB' AND :NEW.STATUS_ID=33 THEN
+
+     INSERT INTO SIEZE_APPOINTMENT_REG_DUMMY(PATIENT_ID,HOSPITAL_ID,CATEGORY_ID,APPOINTMENT_TYPE,PERUSING_DATE,STATUS_ID,APPOINTMENT_ID) 
+     VALUES(:NEW.PATIENT_ID,:NEW.HOSPITAL_ID,:NEW.CATEGORY_ID,:NEW.APPOINTMENT_TYPE,:NEW.PERUSING_DATE,:NEW.STATUS_ID,:NEW.APPOINTMENT_ID);    
+
+       SELECT PATIENT_SERVICENO,RANK_ID,PATIENT_NAME,UNIT_ID,SERVICE_ID,BT_ID,PATIENT_DOB,PATIENT_GENDER,PATIENT_ADDRESS,PATIENT_DOC,
+               (EXTRACT (YEAR FROM TO_DATE(SYSDATE)) -EXTRACT (YEAR FROM TO_DATE(PATIENT_DOB)))AGE
+              INTO L_MB_SERV_NO,L_MB_RNKID,L_MB_PTENT_NAME,L_MB_UNITID,L_MB_SERVE_ID,L_MB_BT_ID,L_MB_PTENT_DOB,L_MB_GENDR,L_MB_P_ADD,L_MB_PTENT_DOC,L_AGEMB
+              FROM PATIENT  WHERE PATIENT_ID=:NEW.PATIENT_ID; 
+
+        FOR REC IN (SELECT A.ICD_NAME AS ICD_NAME FROM MAS_ICD A,patient_disabilities B
+                    WHERE A.ICD_ID=B.ICD_ID AND B.APPOINTMENT_ID=:NEW.APPOINTMENT_ID)  LOOP
+                    BEGIN
+                          IF L_PAST_MED_HIS IS NULL THEN
+                             L_PAST_MED_HIS:=REC.ICD_NAME;
+                          ELSE
+                             L_PAST_MED_HIS:=L_PAST_MED_HIS||', '||REC.ICD_NAME;
+                          END IF;   
+                    END;    
+        END LOOP; 
+
+        SELECT DATE_OF_NEXT_BOARD,PLACE_OF_NEXT_BOARD INTO L_NEXTDATE_BOARD,L_NEXTPLACE FROM MEDICAL_BOARD_DETAILS
+        WHERE APPOINTMENT_ID=:NEW.APPOINTMENT_ID;
+
+        SELECT CASE WHEN :NEW.ISPERMANENT=1 THEN CATEGORY_NAME||' ('||:NEW.DIS_PERIOD_IN_WEEKS ||' Weeks)' ELSE CATEGORY_NAME END INTO L_FINAL_CATEGORY 
+        FROM CATEGORY where CATEGORY_ID=:NEW.CATEGORY_ID;
+
+        SELECT HOSPITAL_NAME INTO L_HOSPTL_NAME FROM MAS_HOSPITAL WHERE HOSPITAL_ID=:NEW.HOSPITAL_ID;-- AND APPOINTMENT_ID=:NEW.APPOINTMENT_ID;
+
+        SELECT MOMB1_ID,MOMB1_DATE,MOMB2_ID,MOMB2_DATE,POMB_ID,POMB_DATE,COMM_APPROVER_ID,COMM_APPROVER_APPROVEDATE,
+               AFRO_APPROVER_ID,AFRO_APPROVER_APPROVEDATE,AHQ_APPROVER_ID,AHQ_APPROVER_APPROVEDATE 
+               INTO L_MOMB1_ID,L_MOMB1_DATE,L_MOMB2_ID,L_MOMB2_DATE,L_POMB_ID,L_POMB_DATE,L_COMM_APR_ID,L_COMM_APR_DATE,
+               L_AFRO_APPR_ID,L_AFRO_APPR_DATE,L_AHQ_APPR_ID,L_AHQ_APPR_DATE
+               FROM APPREG_TRAIL WHERE APPOINTMENT_ID=:NEW.APPOINTMENT_ID;
+
+        SELECT PHYCAP_HEIGHT,PHYCAP_WEIGHT INTO L_HEIGHT,L_WEIGHT FROM SYS_EXAM WHERE APPOINTMENT_ID=:NEW.APPOINTMENT_ID;          
+---------------------------------------------------------------------------------------- 
+  BEGIN
+   IF L_MOMB1_ID IS NULL  THEN 
+      L_MOMB1_ID:=NULL;
+   ELSIF
+      L_MOMB1_ID IS NOT NULL THEN 
+        SELECT A.RANK_NAME INTO L_MMB1_RNAME FROM MAS_RANK A,USERS B ,PATIENT C WHERE 
+        B.USER_ID=L_MOMB1_ID AND B.USER_NAME=C.PATIENT_SERVICENO AND C.RELATION_ID=6
+        AND A.RANK_ID=C.RANK_ID;
+   END IF;   
+
+   IF L_MOMB2_ID IS NULL  THEN 
+      L_MOMB2_ID:=NULL;
+   ELSIF
+         L_MOMB2_ID IS NOT NULL THEN 
+        SELECT A.RANK_NAME INTO L_MMB2_RNAME FROM MAS_RANK A,USERS B ,PATIENT C WHERE 
+        B.USER_ID=L_MOMB2_ID AND B.USER_NAME=C.PATIENT_SERVICENO AND C.RELATION_ID=6
+        AND A.RANK_ID=C.RANK_ID;
+   END IF;
+
+ IF  L_POMB_ID IS NULL THEN
+     L_POMB_ID:=NULL;
+    ELSIF
+     L_POMB_ID IS NOT NULL THEN
+        SELECT A.RANK_NAME INTO L_PRSDNT_RNAME FROM MAS_RANK A,USERS B ,PATIENT C WHERE 
+        B.USER_ID=L_POMB_ID AND B.USER_NAME=C.PATIENT_SERVICENO AND C.RELATION_ID=6
+        AND A.RANK_ID=C.RANK_ID;  
+ END  IF;
+
+ IF L_COMM_APR_ID IS NULL THEN
+   L_COMM_APR_ID :=NULL;
+  ELSIF
+   L_COMM_APR_ID IS NOT NULL THEN
+        SELECT A.RANK_NAME INTO L_CMND_RNAME FROM MAS_RANK A,USERS B ,PATIENT C WHERE 
+        B.USER_ID=L_COMM_APR_ID AND B.USER_NAME=C.PATIENT_SERVICENO AND C.RELATION_ID=6
+        AND A.RANK_ID=C.RANK_ID;
+   END IF;
+
+  IF L_AFRO_APPR_ID IS NULL THEN
+     L_AFRO_APPR_ID:= NULL;
+  ELSIF
+  L_AFRO_APPR_ID IS NOT NULL THEN
+        SELECT A.RANK_NAME INTO L_AFRO_RNAME FROM MAS_RANK A,USERS B ,PATIENT C WHERE 
+        B.USER_ID=L_AFRO_APPR_ID AND B.USER_NAME=C.PATIENT_SERVICENO AND C.RELATION_ID=6
+        AND A.RANK_ID=C.RANK_ID;  
+  END IF;
+
+  IF L_AHQ_APPR_ID IS NULL THEN
+     L_AHQ_APPR_ID:=NULL;
+  ELSIF
+     L_AHQ_APPR_ID IS NOT NULL THEN
+        SELECT A.RANK_NAME INTO L_HQ_RNAME FROM MAS_RANK A,USERS B ,PATIENT C WHERE 
+        B.USER_ID=L_AHQ_APPR_ID AND B.USER_NAME=C.PATIENT_SERVICENO AND C.RELATION_ID=6
+        AND A.RANK_ID=C.RANK_ID;   
+  END IF;
+
+  EXCEPTION WHEN OTHERS THEN
+  DBMS_OUTPUT.PUT_LINE('HI');
+  END;
+----------------------------------------------------------------------------------------        
+        IF L_MOMB1_ID IS NULL  THEN 
+          L_MOMB1_ID:=NULL;
+        ELSIF
+           L_MOMB1_ID IS NOT NULL THEN 
+             SELECT A.PATIENT_NAME INTO L_MB1_NAME1 FROM PATIENT A,USERS B WHERE 
+             B.USER_ID=L_MOMB1_ID AND B.USER_NAME=A.PATIENT_SERVICENO AND A.RELATION_ID=6;
+        END IF;
+
+        IF L_MOMB2_ID IS NULL  THEN 
+          L_MOMB2_ID:=NULL;
+        ELSIF
+             L_MOMB2_ID IS NOT NULL THEN    
+            SELECT A.PATIENT_NAME INTO L_MB2_NAME2 FROM PATIENT A,USERS B WHERE 
+            B.USER_ID=L_MOMB2_ID AND B.USER_NAME=A.PATIENT_SERVICENO AND A.RELATION_ID=6;
+        END IF;
+
+         IF  L_POMB_ID IS NULL THEN
+             L_POMB_ID:=NULL;
+            ELSIF
+             L_POMB_ID IS NOT NULL THEN   
+                SELECT A.PATIENT_NAME INTO L_PSDNT_NAME FROM PATIENT A,USERS B WHERE 
+                B.USER_ID=L_POMB_ID AND B.USER_NAME=A.PATIENT_SERVICENO AND A.RELATION_ID=6;
+         END IF;
+
+        IF L_COMM_APR_ID IS NULL THEN
+        L_COMM_APR_ID :=NULL;
+        ELSIF
+        L_COMM_APR_ID IS NOT NULL THEN
+            SELECT A.PATIENT_NAME INTO L_COMND_NAME FROM PATIENT A,USERS B WHERE 
+            B.USER_ID=L_COMM_APR_ID AND B.USER_NAME=A.PATIENT_SERVICENO AND A.RELATION_ID=6;
+        END IF;  
+
+        IF L_AFRO_APPR_ID IS NULL THEN
+         L_AFRO_APPR_ID:= NULL;
+        ELSIF
+        L_AFRO_APPR_ID IS NOT NULL THEN
+            SELECT A.PATIENT_NAME INTO L_AFRO1_NAME FROM PATIENT A,USERS B WHERE 
+            B.USER_ID=L_AFRO_APPR_ID AND B.USER_NAME=A.PATIENT_SERVICENO AND A.RELATION_ID=6;
+        END IF;
+
+        IF L_AHQ_APPR_ID IS NULL THEN
+         L_AHQ_APPR_ID:=NULL;
+        ELSIF
+         L_AHQ_APPR_ID IS NOT NULL THEN 
+            SELECT A.PATIENT_NAME INTO L_HQ1_NAME FROM PATIENT A,USERS B WHERE 
+            B.USER_ID=L_AHQ_APPR_ID AND B.USER_NAME=A.PATIENT_SERVICENO AND A.RELATION_ID=6;
+        END IF;
+--------------------   
+        SELECT HOSPITAL_NAME INTO L_CMND_HOS FROM MAS_HOSPITAL 
+        WHERE HOSPITAL_ID IN(SELECT PARENT_ID FROM MAS_HOSPITAL WHERE HOSPITAL_ID 
+        IN(SELECT HOSPITAL_ID FROM SIEZE_APPOINTMENT_REG_DUMMY WHERE APPOINTMENT_ID=:NEW.APPOINTMENT_ID AND APPOINTMENT_TYPE='MB' AND STATUS_ID=33));
+--------------------
+        IF L_AFRO_APPR_ID IS NOT NULL THEN
+            SELECT HOSPITAL_NAME INTO L_AFRO_HQ_NAME FROM MAS_HOSPITAL WHERE HOSPITAL_TYPE='A';    
+        ELSIF
+            L_AHQ_APPR_ID IS NOT NULL THEN
+              SELECT HOSPITAL_NAME INTO L_AFRO_HQ_NAME FROM MAS_HOSPITAL WHERE HOSPITAL_TYPE='Q';
+        END IF;        
+--------------------
+        --SELECT PATIENT_NAME FROM PATIENT WHERE PATIENT_SERVICENO=L_MB_SERV_NO;
+     INSERT INTO  SIEZE_MBDATA(SIEZE_ID,APPOINTMENT_ID,NAME,SERVICE_NO,RANK_id,UNIT_id,SERVICE_id,BT_id,D_O_B,SEX,
+                               ADDR_ON_LEAVE,DATE_OF_COMM_ENRL,RCRD_OFF_W_ADD,
+                               CEASED_DUTYON_FR,CEASED_DUTYON_TO,
+                               PAST_MED_HIS,MED_CTGR_PTO_PMB,
+                               DATE_OF_NEXT_BOARD ,PLACE_OF_NEXT_BOARD,HOSPITAL_PLACE,
+                               L_MEMBER1_ID,L_MEMBER1_DATE,L_MEMBER2_ID,L_MEMBER2_DATE,L_POMB_ID,L_POMB_DATE,
+                               L_COMM_APR_ID,L_COMM_APR_DATE,L_AFRO_APPR_ID,L_AFRO_APPR_DATE,L_AHQ_APPR_ID,L_AHQ_APPR_DATE,AGE,L_WEIGHT,L_HEIGHT,
+                               L_MB1_RANK,L_MB2_RANK,L_PRESD_RANK,L_CMMND_RANK,L_AFRO_RANK,L_HQ_RANK,L_MB1_NAME,
+                               L_MB2_NAME,L_PRESD_NAME,L_CMMND_NAME,L_AFRO_NAME,L_HQ_NAME,L_CMND_PLACE,L_AFR_HQ_PLACE,FINAL_CATEGORY)
+                        VALUES(SEQ_SIEZE_MBID.NEXTVAL,:NEW.APPOINTMENT_ID,L_MB_PTENT_NAME,L_MB_SERV_NO,L_MB_RNKID,L_MB_UNITID,L_MB_SERVE_ID,L_MB_BT_ID,L_MB_PTENT_DOB,L_MB_GENDR,
+                               L_MB_P_ADD,L_MB_PTENT_DOC,L_MB_P_ADD,
+                               NULL,NULL,
+                               L_PAST_MED_HIS,TO_CHAR(:NEW.CATEGORY_ID),
+                               L_NEXTDATE_BOARD,L_NEXTPLACE,L_HOSPTL_NAME,
+                               L_MOMB1_ID,L_MOMB1_DATE,L_MOMB2_ID,L_MOMB2_DATE,L_POMB_ID,L_POMB_DATE,
+                               L_COMM_APR_ID,L_COMM_APR_DATE,L_AFRO_APPR_ID,L_AFRO_APPR_DATE,L_AHQ_APPR_ID,L_AHQ_APPR_DATE,L_AGEMB,L_WEIGHT,L_HEIGHT,
+                               L_MMB1_RNAME,L_MMB2_RNAME,L_PRSDNT_RNAME,L_CMND_RNAME,L_AFRO_RNAME,L_HQ_RNAME,L_MB1_NAME1,L_MB2_NAME2,L_PSDNT_NAME,
+                               L_COMND_NAME,L_AFRO1_NAME,L_HQ1_NAME,L_CMND_HOS,L_AFRO_HQ_NAME,L_FINAL_CATEGORY); 
+      L2_ID:=SEQ_SIEZE_MBID.CURRVAL;  
+
+     INSERT INTO SIEZE_MBDISABILITIES(SIEZE_DISID,SIEZE_MBID,DISABILITIES,DATE_OF_ORIGIN,PLACE_OF_ORIGIN,PRE_MED_CAT_WDATE,NEXT_MED_CAT_DATE,
+                                      IS_DISBL_ATT_SER,IS_AGGRE_SERVI,MEDI_CAT_NOW_R,PREV_DISABLEMENT_PERCENT,PRESENT_DISABLEMENT_PERCENT,
+                                      VARIATION_REASON,RESTRICTION_EMP)
+     SELECT SEQ_SIEZE_DISID.NEXTVAL,L2_ID,A.ICD_NAME||'['||A.ICD_CODE||']' AS DISABILITIES,B.DATE_OF_ORIGIN,B.PLACE_OF_ORIGIN,
+            C.CATEGORY_NAME||' '||B.PREV_MED_CAT_DATE AS PREV_MED_WDATE,B.NEXT_MED_CAT_DATE,
+            DECODE(B.IS_DISABILITY_SERVICE,1,B.IS_DISABILITY_SERVICE_REMARK,0,'NA') AS IS_DISBL_ATT_SER,
+            DECODE(B.IS_AGGRAVATED_SERVICE,1,B.IS_AGGRAVATED_SERVICE_REMARK,0,'NA') AS IS_AGGRE_SERVI,B.CATEGORY_ID,B.PREV_DISABLEMENT_PERCENT,B.PRESENT_DISABLEMENT_PERCENT,
+            B.VARIATION_REASON,E.RESTRICTION_NAME 
+            FROM mas_icd A,patient_disabilities B,CATEGORY C,MEDICAL_BOARD_RESTRICTION_DTL D,MAS_RESTRICTION E
+            WHERE A.ICD_ID=B.ICD_ID
+            AND B.PREV_CATEGORY_ID=C.CATEGORY_ID
+            AND B.DISABILITY_ID=D.DISABILITY_ID
+            AND D.RESTRICTION_ID=E.RESTRICTION_ID            
+            AND B.APPOINTMENT_ID=:NEW.APPOINTMENT_ID;
+
+END IF;    
+    --EXCEPTION WHEN OTHERS THEN
+    --DBMS_OUTPUT.PUT_LINE('ERROR OCURRED'||' '||SQLCODE||' '||SQLERRM);
+END;

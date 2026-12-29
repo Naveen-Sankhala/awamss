@@ -1,0 +1,766 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.14.0.final using JasperReports Library version 6.14.0-2ab0d8625be255bf609c78e1181801213e51db8f  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="MedicalBoard2" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="e02b1f1f-9aaf-4555-a6c8-6b3cbf5c3144">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="awamss_test.xml"/>
+	<parameter name="SiezeId" class="java.lang.Long"/>
+	<parameter name="CUR" class="java.sql.ResultSet">
+		<parameterDescription><![CDATA[Get CUR 1]]></parameterDescription>
+	</parameter>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select  dis.*,m.*, c.category_name  from sieze_mbdisabilities dis inner join sieze_mbdata m on dis.SIEZE_MBID=m.SIEZE_ID 
+inner join category c on m.MED_CTGR_PTO_PMB=c.CATEGORY_ID
+where dis.sieze_mbid =$P{SiezeId}]]>
+	</queryString>
+	<field name="SIEZE_DISID" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="SIEZE_DISID"/>
+		<property name="com.jaspersoft.studio.field.label" value="SIEZE_DISID"/>
+	</field>
+	<field name="SIEZE_MBID" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="SIEZE_MBID"/>
+		<property name="com.jaspersoft.studio.field.label" value="SIEZE_MBID"/>
+	</field>
+	<field name="DISABILITIES" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DISABILITIES"/>
+		<property name="com.jaspersoft.studio.field.label" value="DISABILITIES"/>
+	</field>
+	<field name="DATE_OF_ORIGIN" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="DATE_OF_ORIGIN"/>
+		<property name="com.jaspersoft.studio.field.label" value="DATE_OF_ORIGIN"/>
+	</field>
+	<field name="PLACE_OF_ORIGIN" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PLACE_OF_ORIGIN"/>
+		<property name="com.jaspersoft.studio.field.label" value="PLACE_OF_ORIGIN"/>
+	</field>
+	<field name="PRE_MED_CAT_WDATE" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PRE_MED_CAT_WDATE"/>
+		<property name="com.jaspersoft.studio.field.label" value="PRE_MED_CAT_WDATE"/>
+	</field>
+	<field name="NEXT_MED_CAT_DATE" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="NEXT_MED_CAT_DATE"/>
+		<property name="com.jaspersoft.studio.field.label" value="NEXT_MED_CAT_DATE"/>
+	</field>
+	<field name="IS_DISBL_ATT_SER" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="IS_DISBL_ATT_SER"/>
+		<property name="com.jaspersoft.studio.field.label" value="IS_DISBL_ATT_SER"/>
+	</field>
+	<field name="IS_AGGRE_SERVI" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="IS_AGGRE_SERVI"/>
+		<property name="com.jaspersoft.studio.field.label" value="IS_AGGRE_SERVI"/>
+	</field>
+	<field name="MEDI_CAT_NOW_R" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="MEDI_CAT_NOW_R"/>
+		<property name="com.jaspersoft.studio.field.label" value="MEDI_CAT_NOW_R"/>
+	</field>
+	<field name="PREV_DISABLEMENT_PERCENT" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="PREV_DISABLEMENT_PERCENT"/>
+		<property name="com.jaspersoft.studio.field.label" value="PREV_DISABLEMENT_PERCENT"/>
+	</field>
+	<field name="PRESENT_DISABLEMENT_PERCENT" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="PRESENT_DISABLEMENT_PERCENT"/>
+		<property name="com.jaspersoft.studio.field.label" value="PRESENT_DISABLEMENT_PERCENT"/>
+	</field>
+	<field name="VARIATION_REASON" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="VARIATION_REASON"/>
+		<property name="com.jaspersoft.studio.field.label" value="VARIATION_REASON"/>
+	</field>
+	<field name="RESTRICTION_EMP" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="RESTRICTION_EMP"/>
+		<property name="com.jaspersoft.studio.field.label" value="RESTRICTION_EMP"/>
+	</field>
+	<field name="SIEZE_ID" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="SIEZE_ID"/>
+		<property name="com.jaspersoft.studio.field.label" value="SIEZE_ID"/>
+	</field>
+	<field name="APPOINTMENT_ID" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="APPOINTMENT_ID"/>
+		<property name="com.jaspersoft.studio.field.label" value="APPOINTMENT_ID"/>
+	</field>
+	<field name="NAME" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="NAME"/>
+		<property name="com.jaspersoft.studio.field.label" value="NAME"/>
+	</field>
+	<field name="SERVICE_NO" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="SERVICE_NO"/>
+		<property name="com.jaspersoft.studio.field.label" value="SERVICE_NO"/>
+	</field>
+	<field name="RANK_ID" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="RANK_ID"/>
+		<property name="com.jaspersoft.studio.field.label" value="RANK_ID"/>
+	</field>
+	<field name="UNIT_ID" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="UNIT_ID"/>
+		<property name="com.jaspersoft.studio.field.label" value="UNIT_ID"/>
+	</field>
+	<field name="SERVICE_ID" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="SERVICE_ID"/>
+		<property name="com.jaspersoft.studio.field.label" value="SERVICE_ID"/>
+	</field>
+	<field name="BT_ID" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="BT_ID"/>
+		<property name="com.jaspersoft.studio.field.label" value="BT_ID"/>
+	</field>
+	<field name="D_O_B" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="D_O_B"/>
+		<property name="com.jaspersoft.studio.field.label" value="D_O_B"/>
+	</field>
+	<field name="SEX" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="SEX"/>
+		<property name="com.jaspersoft.studio.field.label" value="SEX"/>
+	</field>
+	<field name="ADDR_ON_LEAVE" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="ADDR_ON_LEAVE"/>
+		<property name="com.jaspersoft.studio.field.label" value="ADDR_ON_LEAVE"/>
+	</field>
+	<field name="DATE_OF_COMM_ENRL" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="DATE_OF_COMM_ENRL"/>
+		<property name="com.jaspersoft.studio.field.label" value="DATE_OF_COMM_ENRL"/>
+	</field>
+	<field name="RCRD_OFF_W_ADD" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="RCRD_OFF_W_ADD"/>
+		<property name="com.jaspersoft.studio.field.label" value="RCRD_OFF_W_ADD"/>
+	</field>
+	<field name="CEASED_DUTYON_FR" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="CEASED_DUTYON_FR"/>
+		<property name="com.jaspersoft.studio.field.label" value="CEASED_DUTYON_FR"/>
+	</field>
+	<field name="CEASED_DUTYON_TO" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="CEASED_DUTYON_TO"/>
+		<property name="com.jaspersoft.studio.field.label" value="CEASED_DUTYON_TO"/>
+	</field>
+	<field name="PAST_MED_HIS" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PAST_MED_HIS"/>
+		<property name="com.jaspersoft.studio.field.label" value="PAST_MED_HIS"/>
+	</field>
+	<field name="MED_CTGR_PTO_PMB" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="MED_CTGR_PTO_PMB"/>
+		<property name="com.jaspersoft.studio.field.label" value="MED_CTGR_PTO_PMB"/>
+	</field>
+	<field name="DATE_OF_NEXT_BOARD" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="DATE_OF_NEXT_BOARD"/>
+		<property name="com.jaspersoft.studio.field.label" value="DATE_OF_NEXT_BOARD"/>
+	</field>
+	<field name="PLACE_OF_NEXT_BOARD" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PLACE_OF_NEXT_BOARD"/>
+		<property name="com.jaspersoft.studio.field.label" value="PLACE_OF_NEXT_BOARD"/>
+	</field>
+	<field name="HOSPITAL_PLACE" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="HOSPITAL_PLACE"/>
+		<property name="com.jaspersoft.studio.field.label" value="HOSPITAL_PLACE"/>
+	</field>
+	<field name="L_MEMBER1_ID" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="L_MEMBER1_ID"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_MEMBER1_ID"/>
+	</field>
+	<field name="L_MEMBER1_DATE" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="L_MEMBER1_DATE"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_MEMBER1_DATE"/>
+	</field>
+	<field name="L_MEMBER2_ID" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="L_MEMBER2_ID"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_MEMBER2_ID"/>
+	</field>
+	<field name="L_MEMBER2_DATE" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="L_MEMBER2_DATE"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_MEMBER2_DATE"/>
+	</field>
+	<field name="L_POMB_ID" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="L_POMB_ID"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_POMB_ID"/>
+	</field>
+	<field name="L_POMB_DATE" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="L_POMB_DATE"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_POMB_DATE"/>
+	</field>
+	<field name="APPRO_AUTH_NAME" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="APPRO_AUTH_NAME"/>
+		<property name="com.jaspersoft.studio.field.label" value="APPRO_AUTH_NAME"/>
+	</field>
+	<field name="L_COMM_APR_ID" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="L_COMM_APR_ID"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_COMM_APR_ID"/>
+	</field>
+	<field name="L_COMM_APR_DATE" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="L_COMM_APR_DATE"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_COMM_APR_DATE"/>
+	</field>
+	<field name="L_AFRO_APPR_ID" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="L_AFRO_APPR_ID"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_AFRO_APPR_ID"/>
+	</field>
+	<field name="L_AFRO_APPR_DATE" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="L_AFRO_APPR_DATE"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_AFRO_APPR_DATE"/>
+	</field>
+	<field name="L_AHQ_APPR_ID" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="L_AHQ_APPR_ID"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_AHQ_APPR_ID"/>
+	</field>
+	<field name="L_AHQ_APPR_DATE" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="L_AHQ_APPR_DATE"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_AHQ_APPR_DATE"/>
+	</field>
+	<field name="AGE" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="AGE"/>
+		<property name="com.jaspersoft.studio.field.label" value="AGE"/>
+	</field>
+	<field name="L_WEIGHT" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="L_WEIGHT"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_WEIGHT"/>
+	</field>
+	<field name="L_HEIGHT" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="L_HEIGHT"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_HEIGHT"/>
+	</field>
+	<field name="L_MB1_RANK" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="L_MB1_RANK"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_MB1_RANK"/>
+	</field>
+	<field name="L_MB2_RANK" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="L_MB2_RANK"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_MB2_RANK"/>
+	</field>
+	<field name="L_PRESD_RANK" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="L_PRESD_RANK"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_PRESD_RANK"/>
+	</field>
+	<field name="L_CMMND_RANK" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="L_CMMND_RANK"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_CMMND_RANK"/>
+	</field>
+	<field name="L_AFRO_RANK" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="L_AFRO_RANK"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_AFRO_RANK"/>
+	</field>
+	<field name="L_HQ_RANK" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="L_HQ_RANK"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_HQ_RANK"/>
+	</field>
+	<field name="L_MB1_NAME" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="L_MB1_NAME"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_MB1_NAME"/>
+	</field>
+	<field name="L_MB2_NAME" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="L_MB2_NAME"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_MB2_NAME"/>
+	</field>
+	<field name="L_PRESD_NAME" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="L_PRESD_NAME"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_PRESD_NAME"/>
+	</field>
+	<field name="L_CMMND_NAME" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="L_CMMND_NAME"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_CMMND_NAME"/>
+	</field>
+	<field name="L_AFRO_NAME" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="L_AFRO_NAME"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_AFRO_NAME"/>
+	</field>
+	<field name="L_HQ_NAME" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="L_HQ_NAME"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_HQ_NAME"/>
+	</field>
+	<field name="L_CMND_PLACE" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="L_CMND_PLACE"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_CMND_PLACE"/>
+	</field>
+	<field name="L_AFR_HQ_PLACE" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="L_AFR_HQ_PLACE"/>
+		<property name="com.jaspersoft.studio.field.label" value="L_AFR_HQ_PLACE"/>
+	</field>
+	<field name="FINAL_CATEGORY" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="FINAL_CATEGORY"/>
+		<property name="com.jaspersoft.studio.field.label" value="FINAL_CATEGORY"/>
+	</field>
+	<field name="CATEGORY_NAME" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="CATEGORY_NAME"/>
+		<property name="com.jaspersoft.studio.field.label" value="CATEGORY_NAME"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="53" splitType="Stretch">
+			<staticText>
+				<reportElement x="237" y="29" width="79" height="15" uuid="7d5f8c0b-5a8a-4ca1-b4ee-aae8df95977b"/>
+				<textElement>
+					<font fontName="Arial" isBold="false" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[CONFIDENTIAL]]></text>
+			</staticText>
+		</band>
+	</title>
+	<summary>
+		<band height="671" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.layout"/>
+			<line>
+				<reportElement x="5" y="5" width="1" height="624" uuid="416f93d2-3356-4202-b545-d5ac46c8216e">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+			</line>
+			<line>
+				<reportElement x="527" y="5" width="3" height="624" uuid="00a2a801-e512-4208-8d4a-d6bb534faaa4">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+			</line>
+			<staticText>
+				<reportElement x="12" y="13" width="223" height="29" uuid="b78056ca-d4b5-4387-af17-d0bbf133c268"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[19. Medical category now recommended with duration]]></text>
+			</staticText>
+			<line>
+				<reportElement x="285" y="5" width="1" height="58" uuid="2672ea39-c23d-4e3a-9e3b-b55dd6ed6449">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+			</line>
+			<staticText>
+				<reportElement x="295" y="16" width="225" height="26" uuid="dee2d7b3-283a-421b-880f-360eeb245b22"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date and place of next recategorisation board]]></text>
+			</staticText>
+			<line>
+				<reportElement x="6" y="169" width="520" height="1" uuid="035ff013-9fab-4f09-9f18-019152acb0d8">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+			</line>
+			<staticText>
+				<reportElement x="15" y="74" width="257" height="21" uuid="ef468661-3eee-4cd9-86ab-9692fd833cae"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[20. Percentage of disability (Only for permanent LMC)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="25" y="95" width="250" height="20" uuid="94030d7d-e4b0-469c-bd74-ff4ddd74c0b6"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[(a) Previous Disablement % :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="25" y="121" width="250" height="20" uuid="e2c12ecb-5936-47c7-9fcc-5fb465257de6">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[(b) Present Disablement % :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="25" y="149" width="250" height="20" uuid="3b82f639-5af3-4f8f-a9dd-2af0db410600">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[(c) Reason for variation if any]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="15" y="177" width="260" height="18" uuid="68acea00-5dc6-4e31-af9c-57b4b00c10da"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[21. Any specific restrictions regarding employment]]></text>
+			</staticText>
+			<line>
+				<reportElement x="6" y="217" width="520" height="1" uuid="0c203717-1431-4ea4-b808-4c049f81187d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+			</line>
+			<staticText>
+				<reportElement x="15" y="222" width="350" height="23" uuid="086f2607-92b5-408c-8e2a-3c1c3e2ef09b"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[22. Instruction given to the individual by the President of the board]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="274" width="50" height="15" uuid="be1ece25-9ea2-4255-b73f-d8c176b2bad3">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Arial" size="11" isBold="true"/>
+					<paragraph leftIndent="0"/>
+				</textElement>
+				<text><![CDATA[Date:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="361" y="275" width="159" height="15" uuid="a2180066-1479-43a6-882a-3e998f0a61ae">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Arial" size="11" isBold="true"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<text><![CDATA[ Signature of Individual]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="322" width="50" height="15" uuid="cae103c5-06e8-4296-83aa-ea86dfe34ea3">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Arial" size="11" isBold="true"/>
+					<paragraph leftIndent="0"/>
+				</textElement>
+				<text><![CDATA[Date:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="392" y="321" width="130" height="15" uuid="c9d607bf-7add-49a0-8ff1-2006bc73e3ff">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Arial" size="11" isBold="true"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<text><![CDATA[ Signature of President]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="302" width="49" height="13" uuid="82216ab9-6737-4ca5-8cba-5193d43b77cd">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Place]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="144" y="302" width="43" height="15" uuid="9c20bde0-6d68-48a6-8cea-8452901153e2">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<text><![CDATA[Member]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="276" y="300" width="41" height="15" uuid="dc6cf9e8-248d-49b3-a738-dfdcdb47959f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<text><![CDATA[Member]]></text>
+			</staticText>
+			<line>
+				<reportElement x="5" y="460" width="523" height="1" uuid="e0a14837-aa24-4b00-bb06-0494d9c1a970">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+			</line>
+			<line>
+				<reportElement x="6" y="629" width="523" height="1" uuid="c5e2d6e6-6e26-436c-8098-99a54cb10821">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+			</line>
+			<staticText>
+				<reportElement x="212" y="349" width="123" height="20" uuid="30887369-5cde-4ee5-a923-0de3b3d1843f"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Approving Authority					]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="212" y="372" width="123" height="13" uuid="351b739a-df51-4f93-9785-061b8d1b2b03"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[(Where applicable)	]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="410" width="49" height="13" uuid="31ecf8b9-9eec-4660-9d5e-9d5a4ed2e257">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Place]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="430" width="50" height="15" uuid="81f0d013-d8ef-4dd9-8207-3b748aba399f">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Arial" size="11" isBold="true"/>
+					<paragraph leftIndent="0"/>
+				</textElement>
+				<text><![CDATA[Date:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="387" y="412" width="93" height="15" uuid="4dd71b21-a1ef-49ab-85b1-7a18207609e6">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Arial" size="11" isBold="true"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<text><![CDATA[ Signature]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="395" y="432" width="125" height="13" uuid="3b4a212e-8615-4858-88e1-6b487ce1cc58"/>
+				<text><![CDATA[Rank and Designation]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="213" y="469" width="123" height="20" uuid="94878256-2420-4f34-a32b-de0d15612ac9"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Persuing Authority					]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="587" width="49" height="13" uuid="ff72efd6-cdcb-402b-8475-bd54b29ddb25">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Place]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="12" y="607" width="50" height="15" uuid="edcfba04-bc08-47fa-99df-91267c1b410b">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Arial" size="11" isBold="true"/>
+					<paragraph leftIndent="0"/>
+				</textElement>
+				<text><![CDATA[Date:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="393" y="589" width="93" height="15" uuid="5a690de5-fbb3-4f94-9b26-c76fab87343b">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Arial" size="11" isBold="true"/>
+					<paragraph leftIndent="8"/>
+				</textElement>
+				<text><![CDATA[ Signature]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="396" y="609" width="124" height="13" uuid="06942123-d18a-4592-b864-c3b5a1a6a94c"/>
+				<text><![CDATA[Rank and Designation]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="212" y="496" width="123" height="13" uuid="796ecff0-f85b-4d80-b856-3d7608251145"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[(Where applicable)	]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="15" y="41" width="249" height="14" uuid="f45b07d6-e907-43c3-95c7-cb1e03991e6e"/>
+				<textFieldExpression><![CDATA[$F{CATEGORY_NAME}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement x="293" y="44" width="97" height="14" uuid="1f9ffddd-784c-47e3-861e-c8652f38cbf4"/>
+				<textFieldExpression><![CDATA[$F{DATE_OF_ORIGIN}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="390" y="43" width="97" height="14" uuid="ac7a04b8-1f33-4b71-ba2e-23003f4c32e2"/>
+				<textFieldExpression><![CDATA[$F{PLACE_OF_ORIGIN}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="296" y="95" width="89" height="15" uuid="a7f4ffc1-237a-45dc-9e7b-1e19d947ca2a">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{PREV_DISABLEMENT_PERCENT}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="292" y="121" width="93" height="15" uuid="627a6333-c558-4310-9b35-f8246252ee74">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{PRESENT_DISABLEMENT_PERCENT}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="293" y="149" width="92" height="15" uuid="665db866-2c54-42cf-9593-f032ef63d249">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{VARIATION_REASON}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="17" y="196" width="372" height="18" uuid="67393db3-3ea5-4015-8f0d-adaade728d6b"/>
+				<textFieldExpression><![CDATA[$F{RESTRICTION_EMP}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement x="67" y="320" width="71" height="15" uuid="50c9fc1a-2e3d-47e5-b2a4-0b459d221f08">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{L_MEMBER1_DATE}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="84" y="412" width="100" height="13" uuid="698019cb-1625-4d0d-b759-2aa1f393ba94">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{L_CMND_PLACE}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement x="83" y="429" width="100" height="15" uuid="46dbac69-1a87-415c-a652-30fa0a54ddb5">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{L_COMM_APR_DATE}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="81" y="587" width="100" height="13" uuid="e47bbecc-8be5-4ebb-a846-78bc4a456e8c">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{L_AFR_HQ_PLACE}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement x="84" y="605" width="100" height="15" uuid="3acf6bd1-c028-4192-bf5e-fc7bfbb9df90">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{L_AFRO_APPR_DATE}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="69" y="301" width="69" height="14" uuid="47598695-80c7-4209-b41b-904e406bff5b"/>
+				<textFieldExpression><![CDATA[$F{HOSPITAL_PLACE}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="193" y="316" width="80" height="15" uuid="680f2abc-b49e-41c3-95d6-558e20b9fae3">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{L_MB1_RANK}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="319" y="317" width="70" height="15" uuid="ec5ba887-9ff3-4a22-b0ed-893b9b4f0cf6">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{L_MB2_RANK}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="5" y="345" width="523" height="1" uuid="9577e3ef-0003-4865-be94-b8885cf46432">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+			</line>
+			<line>
+				<reportElement x="4" y="293" width="523" height="1" uuid="456af76e-766b-4251-997d-6061e65f5955">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+			</line>
+			<line>
+				<reportElement x="7" y="248" width="520" height="1" uuid="864a80b2-83f9-4071-b651-ffdbe4bb3ea3">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+			</line>
+			<line>
+				<reportElement x="6" y="64" width="520" height="1" uuid="a07cd56f-00d2-445f-8f9e-61eacbdb9d9f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+			</line>
+			<line>
+				<reportElement x="5" y="4" width="523" height="1" uuid="8613d5e2-e19f-45f5-96b9-6ab2d9fe8c4c">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+			</line>
+			<textField>
+				<reportElement x="358" y="257" width="163" height="16" uuid="e32a099b-5d1c-47e7-933a-3feb3439d763"/>
+				<textFieldExpression><![CDATA[$F{NAME}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd-MMM-yyyy" isBlankWhenNull="true">
+				<reportElement x="68" y="272" width="78" height="15" uuid="fad9892e-96ee-4e19-bd3e-cef3fba7444b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="194" y="299" width="81" height="16" uuid="a32d4e98-44db-4242-8f66-e0ff97f3a545"/>
+				<textFieldExpression><![CDATA[$F{L_MB1_NAME}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="319" y="300" width="74" height="16" uuid="8120608b-fb63-40e4-b9c8-b8c1c2d5d2cc"/>
+				<textFieldExpression><![CDATA[$F{L_MB2_NAME}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="401" y="301" width="120" height="14" uuid="8cf1faca-e267-409b-bfac-52058f8cb54f"/>
+				<textFieldExpression><![CDATA[$F{L_PRESD_NAME}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="393" y="372" width="129" height="18" uuid="ba115705-316f-43e6-8a69-f2e9b5afc036"/>
+				<textFieldExpression><![CDATA[$F{L_CMMND_NAME}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="394" y="393" width="128" height="17" uuid="f2d336ce-ff16-4f19-8beb-677551ad8ead"/>
+				<textFieldExpression><![CDATA[$F{L_CMMND_RANK}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="396" y="540" width="124" height="20" uuid="24b27d72-8162-46d0-b18e-07ab65585648"/>
+				<textFieldExpression><![CDATA[$F{L_AFRO_NAME}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="398" y="563" width="117" height="20" uuid="481712e9-7a79-48d7-94d3-869a51cefe76"/>
+				<textFieldExpression><![CDATA[$F{L_AFRO_RANK}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

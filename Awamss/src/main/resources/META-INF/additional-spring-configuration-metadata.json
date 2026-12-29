@@ -1,0 +1,167 @@
+{"properties": [
+  {
+    "name": "jwt.signing.key.secret",
+    "type": "java.lang.String",
+    "description": "A description for 'jwt.signing.key.secret'"
+  },
+  {
+    "name": "jwt.get.token.uri",
+    "type": "java.lang.String",
+    "description": "A description for 'jwt.get.token.uri'"
+  },
+  {
+    "name": "jwt.refresh.token.uri",
+    "type": "java.lang.String",
+    "description": "A description for 'jwt.refresh.token.uri'"
+  },
+  {
+    "name": "jwt.http.request.header",
+    "type": "java.lang.String",
+    "description": "A description for 'jwt.http.request.header'"
+  },
+  {
+    "name": "jwt.token.expiration.in.seconds",
+    "type": "java.lang.String",
+    "description": "A description for 'jwt.token.expiration.in.seconds'"
+  },
+  {
+    "name": "jwt.signing.key.secret",
+    "type": "java.lang.String",
+    "description": "A description for 'jwt.signing.key.secret'"
+  },
+  {
+    "name": "angular.corss.url",
+    "type": "java.lang.String",
+    "description": "A description for 'angular.corss.url'"
+  },
+  {
+    "name": "file.upload-dir",
+    "type": "java.lang.String",
+    "description": "A description for 'file.upload-dir'"
+  },
+  {
+    "name": "jwt.refreshToken.expiration.in.seconds",
+    "type": "java.lang.String",
+    "description": "A description for 'jwt.refreshToken.expiration.in.seconds'"
+  },
+  {
+    "name": "jwt.refreshToken.expiration.in.seconds",
+    "type": "java.lang.String",
+    "description": "A description for 'jwt.refreshToken.expiration.in.seconds'"
+  },
+  {
+    "name": "jwt.refreshToken.expiration.in.seconds",
+    "type": "java.lang.String",
+    "description": "A description for 'jwt.refreshToken.expiration.in.seconds'"
+  },
+  {
+    "name": "jwt.logout.token.uri",
+    "type": "java.lang.String",
+    "description": "A description for 'jwt.logout.token.uri'"
+  },
+  {
+    "name": "jwt.refreshToken.expiration.in.seconds",
+    "type": "java.lang.String",
+    "description": "A description for 'jwt.refreshToken.expiration.in.seconds'"
+  },
+  {
+    "name": "jwt.refToken.expiration.in.seconds",
+    "type": "java.lang.String",
+    "description": "A description for 'jwt.refToken.expiration.in.seconds'"
+  },
+  {
+    "name": "ldap.domain",
+    "type": "java.lang.String",
+    "description": "A description for 'ldap.domain'"
+  },
+  {
+    "name": "ldap.auth",
+    "type": "java.lang.String",
+    "description": "A description for 'ldap.auth'"
+  },
+  {
+    "name": "MEDNET.datasource.url",
+    "type": "java.lang.String",
+    "description": "A description for 'MEDNET.datasource.url'"
+  },
+  {
+    "name": "MEDNET.datasource.username",
+    "type": "java.lang.String",
+    "description": "A description for 'MEDNET.datasource.username'"
+  },
+  {
+    "name": "MEDNET.datasource.password",
+    "type": "java.lang.String",
+    "description": "A description for 'MEDNET.datasource.password'"
+  },
+  {
+    "name": "MEDNET.datasource.driver-class-name",
+    "type": "java.lang.String",
+    "description": "A description for 'MEDNET.datasource.driver-class-name'"
+  },
+  {
+    "name": "MEDNET.datasource.type",
+    "type": "java.lang.String",
+    "description": "A description for 'MEDNET.datasource.type'"
+  },
+  {
+    "name": "mednet.datasource.jdbc-url",
+    "type": "java.lang.String",
+    "description": "A description for 'mednet.datasource.jdbc-url'"
+  },
+  {
+    "name": "mednet.datasource.username",
+    "type": "java.lang.String",
+    "description": "A description for 'mednet.datasource.username'"
+  },
+  {
+    "name": "mednet.datasource.password",
+    "type": "java.lang.String",
+    "description": "A description for 'mednet.datasource.password'"
+  },
+  {
+    "name": "mednet.datasource.driver-class-name",
+    "type": "java.lang.String",
+    "description": "A description for 'mednet.datasource.driver-class-name'"
+  },
+  {
+    "name": "mednet.datasource.type",
+    "type": "java.lang.String",
+    "description": "A description for 'mednet.datasource.type'"
+  },
+  {
+    "name": "mednet.datasource.hikari.minimumIdle",
+    "type": "java.lang.String",
+    "description": "A description for 'mednet.datasource.hikari.minimumIdle'"
+  },
+  {
+    "name": "mednet.datasource.hikari.maximumPoolSize",
+    "type": "java.lang.String",
+    "description": "A description for 'mednet.datasource.hikari.maximumPoolSize'"
+  },
+  {
+    "name": "mednet.datasource.hikari.idleTimeout",
+    "type": "java.lang.String",
+    "description": "A description for 'mednet.datasource.hikari.idleTimeout'"
+  },
+  {
+    "name": "mednet.datasource.hikari.poolName",
+    "type": "java.lang.String",
+    "description": "A description for 'mednet.datasource.hikari.poolName'"
+  },
+  {
+    "name": "mednet.datasource.hikari.maxLifetime",
+    "type": "java.lang.String",
+    "description": "A description for 'mednet.datasource.hikari.maxLifetime'"
+  },
+  {
+    "name": "mednet.datasource.hikari.connectionTimeout",
+    "type": "java.lang.String",
+    "description": "A description for 'mednet.datasource.hikari.connectionTimeout'"
+  },
+  {
+    "name": "spring.datasource.jdbc-url",
+    "type": "java.lang.String",
+    "description": "A description for 'spring.datasource.jdbc-url'"
+  }
+]}

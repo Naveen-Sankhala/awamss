@@ -1,0 +1,52 @@
+--------------------------------------------------------
+--  File created - Friday-April-16-2021   
+--------------------------------------------------------
+REM INSERTING into AWAMSS.MAS_UOM
+SET DEFINE OFF;
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (1,'ngml','ng/ml','Y',1,to_date('03-02-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (2,'ug/dl','ug/dl','Y',1,to_date('03-02-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (3,'ulU/ml','ulU/ml','Y',1,to_date('03-02-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (4,'miuml','mlU/ml','Y',1,to_date('03-02-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (5,'pgml','Pg/ml','Y',1,to_date('09-03-19','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (6,'iuml','lU/ml','Y',1,to_date('03-02-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (7,'mg100ml','mg/100ml','Y',1,to_date('03-02-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (8,'mgl','mg/L','Y',1,to_date('03-02-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (9,'meql','mEq/L','Y',1,to_date('04-07-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (10,'g100ml','G/100ml','Y',1,to_date('03-02-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (11,'ul','U/L','Y',1,to_date('03-02-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (12,'ug100ml','ug/100ml','Y',1,to_date('03-02-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (13,'mldl','ml/dl','Y',1,to_date('03-02-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (14,'mgdl','mg/dl','Y',1,to_date('03-02-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (15,'g100m','g/100ml','Y',1,to_date('03-02-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (16,'cumm','/cumm','Y',1,to_date('03-02-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (17,'%','%','Y',1,to_date('03-02-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (18,'G/L','G/L','Y',1,to_date('24-02-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (19,'mm/1hr','mm/1hr','Y',1,to_date('24-02-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (20,'fl/Ml','fl','Y',1,to_date('24-02-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (21,'min','min','Y',1,to_date('24-02-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (22,'sec','Sec','Y',1,to_date('24-02-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (23,'U/ml','U/ml','Y',1,to_date('27-02-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (24,'/100ml','/100ml','Y',1,to_date('02-03-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (25,'/Lack','/Lac','Y',1,to_date('23-05-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (26,'millCumm','mill/cumm','Y',1,to_date('23-06-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (27,'lacCumm','Lac/cumm','Y',1,to_date('23-06-09','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (28,'ml','ml','Y',1,to_date('10-09-11','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (29,'MILL/ML','million/ml','Y',1,to_date('10-09-11','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (30,'MG/24 HR','mg/24hrs','Y',1,to_date('10-09-11','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (31,'10*3/uL','10*3/uL','Y',1,to_date('12-10-11','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (32,'10*6/uL','10*6/uL','Y',1,to_date('12-10-11','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (42,'rat','--','Y',1,to_date('05-12-18','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (46,'ug/Day','ug/Day','Y',1,to_date('28-02-20','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (34,'IU/L','IU/L','Y',1,to_date('09-02-17','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (36,'g/24h','g/24h','Y',1,to_date('09-02-17','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (41,'mIU/L','mIU/L','Y',1,to_date('21-06-18','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (43,'UG1','ug/L','Y',1,to_date('02-03-19','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (45,'IU/ML','IU/ml','Y',1,to_date('26-12-19','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (47,'ngl','ng/L','Y',1,to_date('08-05-20','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (33,'10*3/cmm','10*3/cmm','Y',1,to_date('09-02-17','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (35,'g/dL','g/dL','Y',1,to_date('09-02-17','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (39,'mmoll','mmol/l','Y',1,to_date('21-02-18','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (40,'nmol/L','nmol/L','Y',1,to_date('21-06-18','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (37,'mg/kgb1','mg/kg body wt / 24 hrs','Y',1,to_date('20-11-17','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (38,'meq/24hr','meq/24 hrs','Y',1,to_date('20-11-17','DD-MM-RR'));
+Insert into AWAMSS.MAS_UOM (UOM_ID,UOM_CODE,UOM_NAME,STATUS,LAST_CHG_BY,LAST_CHG_DATE) values (44,'ngdl','ng/dl','Y',1,to_date('09-03-19','DD-MM-RR'));

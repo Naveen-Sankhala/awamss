@@ -1,0 +1,511 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.14.0.final using JasperReports Library version 6.14.0-2ab0d8625be255bf609c78e1181801213e51db8f  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="InvestigationSlip" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3868569d-2877-4eeb-9da4-6453261d46e8">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="awamss_test.xml"/>
+	<subDataset name="InvestigationDetails" uuid="0f673432-00dd-4aeb-a019-989186f59737">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="awamss_test.xml"/>
+		<queryString language="SQL">
+			<![CDATA[select B.INVESTIGATION_NAME from INVESTIGATION_HEADER A
+INNER JOIN MAS_INVESTIGATION B ON A.INVESTIGATION_ID=B.INVESTIGATION_ID
+WHERE A.APPOINTMENT_ID=27]]>
+		</queryString>
+		<field name="INVESTIGATION_NAME" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="INVESTIGATION_NAME"/>
+			<property name="com.jaspersoft.studio.field.label" value="INVESTIGATION_NAME"/>
+		</field>
+	</subDataset>
+	<parameter name="ImagePath" class="java.lang.String"/>
+	<parameter name="HospitalName" class="java.lang.String"/>
+	<parameter name="AppointmentId" class="java.lang.Long"/>
+	<parameter name="CUR" class="java.sql.ResultSet">
+		<parameterDescription><![CDATA[Get CUR 1]]></parameterDescription>
+	</parameter>
+	<queryString language="plsql">
+		<![CDATA[{call PROC_INVESTIGATION_SLIP($P{AppointmentId},$P{CUR})}]]>
+	</queryString>
+	<field name="PATIENT_NAME" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PATIENT_NAME"/>
+		<property name="com.jaspersoft.studio.field.label" value="PATIENT_NAME"/>
+	</field>
+	<field name="PATIENT_SERVICENO" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="PATIENT_SERVICENO"/>
+		<property name="com.jaspersoft.studio.field.label" value="PATIENT_SERVICENO"/>
+	</field>
+	<field name="RANK_NAME" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="RANK_NAME"/>
+		<property name="com.jaspersoft.studio.field.label" value="RANK_NAME"/>
+	</field>
+	<field name="UNIT_NAME" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="UNIT_NAME"/>
+		<property name="com.jaspersoft.studio.field.label" value="UNIT_NAME"/>
+	</field>
+	<field name="SERVICE" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="SERVICE"/>
+		<property name="com.jaspersoft.studio.field.label" value="SERVICE"/>
+	</field>
+	<field name="TRAD" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="TRAD"/>
+		<property name="com.jaspersoft.studio.field.label" value="TRAD"/>
+	</field>
+	<field name="DOB" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="DOB"/>
+		<property name="com.jaspersoft.studio.field.label" value="DOB"/>
+	</field>
+	<field name="INVESTIGATIONS" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="INVESTIGATIONS"/>
+		<property name="com.jaspersoft.studio.field.label" value="INVESTIGATIONS"/>
+	</field>
+	<field name="TYPE" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="TYPE"/>
+		<property name="com.jaspersoft.studio.field.label" value="TYPE"/>
+	</field>
+	<field name="OCCATION_NAME" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="OCCATION_NAME"/>
+		<property name="com.jaspersoft.studio.field.label" value="OCCATION_NAME"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="91" splitType="Stretch">
+			<staticText>
+				<reportElement x="502" y="10" width="52" height="17" uuid="003899c6-9ebb-4afe-a165-9cd5a968de26"/>
+				<textElement>
+					<font fontName="Arial" size="11" isBold="true" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[AFMS - 9]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="160" y="14" width="240" height="18" uuid="22ea4069-34f8-4ce6-ba00-7bd04d3cdc58"/>
+				<textElement>
+					<font fontName="Arial" size="12" isBold="true" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[REQUEST FOR SPECIAL INVESTIGATION]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="254" y="32" width="56" height="20" uuid="13e843ae-318d-492e-889f-f017f9c3fb91"/>
+				<textElement>
+					<font fontName="Arial" size="12" isBold="true" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[PART -1]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="2" y="52" width="100" height="17" uuid="6517c251-f8bb-4bb6-b738-76928e8b8276"/>
+				<textElement>
+					<font fontName="Arial" size="11" isBold="true" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[Name Of Hospital : ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="418" y="55" width="62" height="14" uuid="c337b2a8-2a97-4191-a743-5a96998a3f7d"/>
+				<textElement>
+					<font fontName="Arial" size="11" isBold="true" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[Ward/Dept :]]></text>
+			</staticText>
+			<image>
+				<reportElement x="2" y="0" width="50" height="50" uuid="94600175-fcfb-4c66-b00f-4013de49c67b"/>
+				<imageExpression><![CDATA[$P{ImagePath}]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="103" y="52" width="100" height="17" uuid="36cb3cdc-b9a1-4e5c-94fa-8d33bc5ea402"/>
+				<textElement>
+					<font fontName="Arial" size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{HospitalName}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="480" y="55" width="74" height="14" uuid="b681d8c0-aea0-4c35-9aaf-91c961d8906a"/>
+				<textElement>
+					<font fontName="Arial"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{TYPE}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<detail>
+		<band height="263" splitType="Stretch">
+			<staticText>
+				<reportElement x="2" y="10" width="79" height="20" uuid="035211d0-8b58-450a-95ce-cb0e84030034">
+					<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="awamss_test.xml"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" markup="none">
+					<font fontName="Arial" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[  1. Unit]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="81" y="10" width="79" height="20" uuid="6ce80d6d-d7c0-43d5-bda7-50a3cb61ee37">
+					<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="awamss_test.xml"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[  2. Service No]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="160" y="10" width="60" height="20" uuid="1532cdba-752b-4684-9875-317fde2bab90">
+					<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="awamss_test.xml"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[  3. Rank]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="220" y="10" width="130" height="20" uuid="12b054e7-64e9-4ea2-a799-133f7b8c3978">
+					<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="awamss_test.xml"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[  4. Name & Initial]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="350" y="10" width="104" height="20" uuid="10df65e2-c1db-48f8-ab0c-42a985777582">
+					<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="awamss_test.xml"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[  5. DOB/Age]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="454" y="10" width="100" height="20" uuid="9438b16e-2430-4bfa-8630-06fbe9e0572f">
+					<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="awamss_test.xml"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[  6. Service]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="2" y="30" width="79" height="20" uuid="b107ac2c-af97-4b84-9bb1-d36e52722731">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Arial"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{UNIT_NAME}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{UNIT_NAME}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="81" y="30" width="79" height="20" uuid="790f29cd-2413-4694-9d71-ba22f1971669">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Arial"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{PATIENT_SERVICENO}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{PATIENT_SERVICENO}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="160" y="30" width="60" height="20" uuid="726e1548-46f6-4d74-ab7d-3f3f88aebe84">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Arial"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{RANK_NAME}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{RANK_NAME}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="220" y="30" width="130" height="20" uuid="0e2bf254-ba9c-4c93-9a92-d496eabac226">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Arial"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{PATIENT_NAME}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{PATIENT_NAME}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="350" y="30" width="104" height="20" uuid="4f996efd-d885-4b33-9bfe-3143fb106c06">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Arial"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{DOB}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{DOB}]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="454" y="30" width="100" height="20" uuid="6433f681-2fef-4c2f-8fde-5e439fc70a7d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font fontName="Arial"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{SERVICE}]]></textFieldExpression>
+				<patternExpression><![CDATA[$F{SERVICE}]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement x="2" y="50" width="552" height="20" uuid="c4d5d0b7-ee29-4b5e-9dee-ca12c9098004">
+					<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="awamss_test.xml"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" markup="none">
+					<font fontName="Arial" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[  7. Nature of Specimen and when collected:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="2" y="70" width="552" height="42" uuid="54559b18-d88a-48c7-b417-36c6163d42b9">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<text><![CDATA[]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="2" y="112" width="552" height="20" uuid="6869311d-66fb-42cc-8ccb-61b380409129">
+					<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="awamss_test.xml"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1">
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" markup="none">
+					<font fontName="Arial" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[  8. Examination required:    (give reference to earlier report, if any)]]></text>
+			</staticText>
+			<line>
+				<reportElement x="2" y="10" width="552" height="1" uuid="db97b33d-268c-44a6-8f5b-84137cfe5343"/>
+			</line>
+			<staticText>
+				<reportElement positionType="Float" x="2" y="163" width="552" height="20" uuid="d2119b93-a9c1-4a56-8d74-bf29b3560a7d">
+					<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+					<property name="com.jaspersoft.studio.data.defaultdataadapter" value="awamss_test.xml"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" markup="none">
+					<font fontName="Arial" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[  9. Brief clinical notes:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="2" y="131" width="552" height="30" uuid="ca28f7e6-0121-4296-9c35-438bbe656f86">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement markup="none">
+					<font fontName="Arial" isBold="false"/>
+					<paragraph lineSpacingSize="3.0" leftIndent="15" rightIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{INVESTIGATIONS}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="80" y="179" width="39" height="17" uuid="a3fd99ae-69a4-41d9-9b06-89c3d4b40531"/>
+				<textElement>
+					<font fontName="Arial" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Type :]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="119" y="179" width="71" height="17" uuid="94b57069-8b9f-4600-b159-32f57d7b059a"/>
+				<textElement>
+					<font fontName="Arial"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{TYPE}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="272" y="179" width="70" height="17" uuid="eb33e3bb-c3ad-413a-aed0-4e91e2fcf402"/>
+				<textElement>
+					<font fontName="Arial" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Occation :]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="342" y="179" width="138" height="17" uuid="e76ada52-45fb-41bb-8dc0-467a978ad62a"/>
+				<textElement>
+					<font fontName="Arial"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{OCCATION_NAME}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="7" y="212" width="36" height="15" uuid="1dc627a5-22ff-42ee-9755-06541774f441"/>
+				<textElement>
+					<font fontName="Arial" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="398" y="211" width="156" height="16" uuid="29a76817-9bae-42fc-813f-832532cc0483"/>
+				<textElement>
+					<font fontName="Arial" size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Signature of Medical Officer]]></text>
+			</staticText>
+			<textField pattern="dd MMM yyyy">
+				<reportElement positionType="Float" x="43" y="212" width="67" height="15" uuid="c14d500e-ca68-4317-8ead-6aafb48a0d41"/>
+				<textElement>
+					<font fontName="Arial"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new Date()]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="2" y="160" width="1" height="67" uuid="f6b79377-1e2b-43f9-9ddb-74bb125ee900">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+			</line>
+			<line>
+				<reportElement x="554" y="160" width="1" height="67" uuid="2d153882-456d-440a-a500-2b595e3d6021">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+			</line>
+			<line>
+				<reportElement x="3" y="227" width="551" height="1" uuid="4e905113-72ff-4f37-83b9-a9fcb1c30ba7"/>
+			</line>
+			<line>
+				<reportElement x="2" y="50" width="552" height="1" uuid="973af024-539c-44db-8765-c62680ac015e"/>
+			</line>
+			<line>
+				<reportElement x="2" y="112" width="552" height="1" uuid="66adab22-03c1-4b92-8ee4-ac847f9ec90d"/>
+			</line>
+			<line>
+				<reportElement x="2" y="160" width="552" height="1" uuid="0e33e26c-7caa-41c2-a412-f7004ca41f39"/>
+			</line>
+		</band>
+	</detail>
+</jasperReport>
